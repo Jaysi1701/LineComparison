@@ -6,14 +6,22 @@ public class LineComparisonMain {
 
         System.out.println("Welcome to Line Comparison Computation Program");
 
-        Double line1 = Math.sqrt(Math.pow(4 - 1, 2) + Math.pow(5 - 1, 2));
-        Double line2 = Math.sqrt(Math.pow(7 - 3, 2) + Math.pow(6 - 3, 2));
+        Line line1 = new Line(
+                new Point(1, 1),
+                new Point(4, 5)
+        );
 
-        int result = line1.compareTo(line2);
+        Line line2 = new Line(
+                new Point(3, 3),
+                new Point(7, 6)
+        );
 
-        if (result == 0)
+        Double length1 = line1.getLength();
+        Double length2 = line2.getLength();
+
+        if (length1.equals(length2))
             System.out.println("Lines are Equal");
-        else if (result > 0)
+        else if (length1.compareTo(length2) > 0)
             System.out.println("Line1 is Greater");
         else
             System.out.println("Line2 is Greater");
